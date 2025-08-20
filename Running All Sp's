@@ -1,0 +1,147 @@
+-- Master procedure to run all category procedures (Main, Social, Display, Search, Prisma)
+CREATE OR REPLACE PROCEDURE taxonomy.txvw_run_all_procedures()
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  -- =====================
+  -- Main
+  -- =====================
+  BEGIN CALL taxonomy.txvw_codebook_date_validation_procedure(); RAISE NOTICE 'Called: codebook_date_validation_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: codebook_date_validation_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_planner_buyer_procedure(); RAISE NOTICE 'Called: planner_buyer_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: planner_buyer_procedure - %', SQLERRM; END;
+
+  -- =====================
+  -- Social
+  -- =====================
+  BEGIN CALL taxonomy.txvw_facebook_ad_procedure(); RAISE NOTICE 'Called: facebook_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: facebook_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_facebook_adset_procedure(); RAISE NOTICE 'Called: facebook_adset_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: facebook_adset_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_facebook_camp_procedure(); RAISE NOTICE 'Called: facebook_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: facebook_camp_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_linkedin_ad_procedure(); RAISE NOTICE 'Called: linkedin_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: linkedin_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_linkedin_adset_procedure(); RAISE NOTICE 'Called: linkedin_adset_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: linkedin_adset_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_linkedin_camp_procedure(); RAISE NOTICE 'Called: linkedin_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: linkedin_camp_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_pinterest_ad_procedure(); RAISE NOTICE 'Called: pinterest_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: pinterest_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_pinterest_adest_procedure(); RAISE NOTICE 'Called: pinterest_adest_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: pinterest_adest_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_pinterest_camp_procedure(); RAISE NOTICE 'Called: pinterest_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: pinterest_camp_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_reddit_ad_procedure(); RAISE NOTICE 'Called: reddit_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: reddit_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_reddit_ad_set_procedure(); RAISE NOTICE 'Called: reddit_ad_set_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: reddit_ad_set_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_reddit_campaign_procedure(); RAISE NOTICE 'Called: reddit_campaign_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: reddit_campaign_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_snapchat_ad_procedure(); RAISE NOTICE 'Called: snapchat_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: snapchat_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_snapchat_adest_procedure(); RAISE NOTICE 'Called: snapchat_adest_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: snapchat_adest_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_snapchat_campaign_procedure(); RAISE NOTICE 'Called: snapchat_campaign_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: snapchat_campaign_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_tiktok_ad_procedure(); RAISE NOTICE 'Called: tiktok_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: tiktok_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_tiktok_adset_procedure(); RAISE NOTICE 'Called: tiktok_adset_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: tiktok_adset_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_tiktok_campaign_procedure(); RAISE NOTICE 'Called: tiktok_campaign_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: tiktok_campaign_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_twitter_ad_procedure(); RAISE NOTICE 'Called: twitter_ad_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: twitter_ad_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_twitter_adset_procedure(); RAISE NOTICE 'Called: twitter_adset_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: twitter_adset_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_twitter_campaign_procedure(); RAISE NOTICE 'Called: twitter_campaign_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: twitter_campaign_procedure - %', SQLERRM; END;
+
+  -- =====================
+  -- Display
+  -- =====================
+  BEGIN CALL taxonomy.txvw_display_camp_procedure(); RAISE NOTICE 'Called: display_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: display_camp_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_display_placement_procedure(); RAISE NOTICE 'Called: display_placement_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: display_placement_procedure - %', SQLERRM; END;
+
+  -- =====================
+  -- Search
+  -- =====================
+  BEGIN CALL taxonomy.txvw_search_account_procedure(); RAISE NOTICE 'Called: search_account_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: search_account_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_search_camp_procedure(); RAISE NOTICE 'Called: search_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: search_camp_procedure - %', SQLERRM; END;
+
+  -- =====================
+  -- Prisma
+  -- =====================
+  BEGIN CALL taxonomy.txvw_prisma_disp_package_procedure(); RAISE NOTICE 'Called: prisma_disp_package_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: prisma_disp_package_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_prisma_social_campaign_procedure(); RAISE NOTICE 'Called: prisma_social_campaign_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: prisma_social_campaign_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_prisma_search_camp_procedure(); RAISE NOTICE 'Called: prisma_search_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: prisma_search_camp_procedure - %', SQLERRM; END;
+
+  BEGIN CALL taxonomy.txvw_prisma_display_camp_procedure(); RAISE NOTICE 'Called: prisma_display_camp_procedure';
+  EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'Error: prisma_display_camp_procedure - %', SQLERRM; END;
+END;
+$$;
+
+
+-- Update the parent_child_relation table and running All sp's
+CALL taxonomy.populate_pt_ch_rel_2024()
+CALL taxonomy.txvw_run_all_procedures()
+
+
+-- Delete from errors_campaign 
+DELETE FROM taxonomy.errors_campaign
+WHERE date_loaded = '2025-06-16' ;
+
+-- Delete from errors_package
+DELETE FROM taxonomy.errors_package
+WHERE date_loaded = '2025-06-16';
+
+-- Delete from errors_placement
+DELETE FROM taxonomy.errors_placement
+WHERE date_loaded = '2025-06-16';
+
+-- Delete from errors_prismacampaign
+DELETE FROM taxonomy.errors_prismacampaign
+WHERE date_loaded = '2025-06-16';
+
+
+
+SELECT * FROM taxonomy.errors_account_prometheus;
+
+
+GRANT ALL ON taxonomy.errors_account_prometheus TO PUBLIC;
+
+
+GRANT EXECUTE ON PROCEDURE taxonomy.populate_pt_ch_rel_2024() TO alen_jose;
+GRANT EXECUTE ON PROCEDURE taxonomy.txvw_run_all_procedures() TO alen_jose;

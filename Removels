@@ -1,0 +1,673 @@
+
+UPDATE prometheus.Errors_Campaign
+SET date_range = '',
+    position_9 = ''
+WHERE lower(date_range) = 'fy'
+  AND date_loaded = '2025-08-18';
+
+DELETE FROM prometheus.Errors_Campaign
+WHERE
+  managing_team = '' AND
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  client_initiative = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  funded_by = '' AND
+  position_7 = '' AND
+  date_range = '' AND
+  position_9 = '' AND
+  year = '' AND
+  position_10 = '' AND
+  broadcast_vs_calendar = '' AND
+  position_11 = '' AND
+  platform = '' AND
+  position_12 = '' AND
+  objective = '' AND
+  position_13 = '' AND
+  funnel = '' AND
+  position_14 = '' AND
+  region = '' AND
+  position_15 = '' AND
+  item_present_in_prisma = 'No' AND
+  date_loaded = '2025-08-18';
+
+--============================================================================================================
+UPDATE prometheus.Errors_PrismaCampaign
+SET date_range = '',
+    position_9 = ''
+WHERE lower(date_range) = 'fy'
+  AND date_loaded = '2025-08-18';
+--=================================================================================================================
+DELETE FROM prometheus.Errors_PrismaCampaign
+WHERE
+  item_start_date = '' AND
+  client_name = '' AND
+  product_name = '' AND
+  campaign_id = '' AND
+  item = '' AND
+  item_field = '' AND
+  channel = '' AND
+  lob = '' AND
+  investment_stakeholder = '' AND
+  planner_buyer = '' AND
+  desired_delimiter IS NULL AND
+  actual_delimiter IS NULL AND
+  delimiter_count_status = '' AND
+  managing_team = '' AND
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  client_initiative = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  funded_by = '' AND
+  position_7 = '' AND
+  date_range = '' AND
+  position_9 = '' AND
+  year = '' AND
+  position_10 = '' AND
+  broadcast_vs_calendar = '' AND
+  position_11 = '' AND
+  date_loaded = '2025-08-18';
+
+--=======================================================================================================
+--CRK
+
+
+
+--------------------------------------------------------------------------------------
+-- Removing crk in campaign_initiative in campaign
+UPDATE prometheus.Errors_Campaign
+SET campaign_initiative = '',
+    position_6 = ''
+WHERE lower(campaign_initiative) = 'crk'
+  AND date_loaded = '2025-08-18';
+
+DELETE FROM prometheus.Errors_Campaign
+WHERE
+  managing_team = '' AND
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  client_initiative = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  funded_by = '' AND
+  position_7 = '' AND
+  date_range = '' AND
+  position_9 = '' AND
+  year = '' AND
+  position_10 = '' AND
+  broadcast_vs_calendar = '' AND
+  position_11 = '' AND
+  platform = '' AND
+  position_12 = '' AND
+  objective = '' AND
+  position_13 = '' AND
+  funnel = '' AND
+  position_14 = '' AND
+  region = '' AND
+  position_15 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+
+
+-- Removing crk in campaign_initiative in placement
+UPDATE prometheus.Errors_Placement
+SET campaign_initiative = '',
+    position_6 = ''
+WHERE lower(campaign_initiative) = 'crk'
+  AND date_loaded = '2025-08-18';
+
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  ad_type = '' AND
+  position_7 = '' AND
+  screen_type = '' AND
+  position_8 = '' AND
+  funnel = '' AND
+  position_9 = '' AND
+  objective = '' AND
+  position_10 = '' AND
+  target = '' AND
+  position_11 = '' AND
+  demo = '' AND
+  position_12 = '' AND
+  region = '' AND
+  position_13 = '' AND
+  market = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_16 = '' AND
+  inventory_type = '' AND
+  position_17 = '' AND
+  audience_group = '' AND
+  position_18 = '' AND
+  data_type = '' AND
+  position_19 = '' AND
+  data_provider = '' AND
+  position_20 = '' AND
+  audience_segment = '' AND
+  position_21 = '' AND
+  ad_server_identifier = '' AND
+  position_24 = '' AND
+  cost_method = '' AND
+  position_25 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+  
+
+--=======================================================================================================================================
+--removing the Young Diverse Early Adopters and Price Sensitive and No Frills Boomers and Higher Income Discerning Professionals
+UPDATE prometheus.Errors_Placement
+SET audience_segment = '',
+    position_21 = ''
+WHERE lower(audience_segment) IN (
+    'young diverse early adopters',
+    'price sensitive and no frills boomers',
+    'higher income discerning professionals'
+)
+AND date_loaded = '2025-08-18';
+
+
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  ad_type = '' AND
+  position_7 = '' AND
+  screen_type = '' AND
+  position_8 = '' AND
+  funnel = '' AND
+  position_9 = '' AND
+  objective = '' AND
+  position_10 = '' AND
+  target = '' AND
+  position_11 = '' AND
+  demo = '' AND
+  position_12 = '' AND
+  region = '' AND
+  position_13 = '' AND
+  market = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_16 = '' AND
+  inventory_type = '' AND
+  position_17 = '' AND
+  audience_group = '' AND
+  position_18 = '' AND
+  data_type = '' AND
+  position_19 = '' AND
+  data_provider = '' AND
+  position_20 = '' AND
+  audience_segment = '' AND
+  position_21 = '' AND
+  ad_server_identifier = '' AND
+  position_24 = '' AND
+  cost_method = '' AND
+  position_25 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+--==========================================================================================================================================
+--removing pregreen and newgreen
+-- Update PRGRN and NEGRN to blank
+UPDATE prometheus.Errors_Placement
+SET campaign_initiative = '',
+    position_6 = ''
+WHERE lower(campaign_initiative) IN ('prgrn', 'negrn')
+  AND date_loaded = '2025-08-18';
+
+-- Delete any remaining fully empty rows with item_present_in_prisma = 'Yes'
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  ad_type = '' AND
+  position_7 = '' AND
+  screen_type = '' AND
+  position_8 = '' AND
+  funnel = '' AND
+  position_9 = '' AND
+  objective = '' AND
+  position_10 = '' AND
+  target = '' AND
+  position_11 = '' AND
+  demo = '' AND
+  position_12 = '' AND
+  region = '' AND
+  position_13 = '' AND
+  market = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_16 = '' AND
+  inventory_type = '' AND
+  position_17 = '' AND
+  audience_group = '' AND
+  position_18 = '' AND
+  data_type = '' AND
+  position_19 = '' AND
+  data_provider = '' AND
+  position_20 = '' AND
+  audience_segment = '' AND
+  position_21 = '' AND
+  ad_server_identifier = '' AND
+  position_24 = '' AND
+  cost_method = '' AND
+  position_25 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+--
+UPDATE prometheus.Errors_Package
+SET campaign_initiative = '',
+    position_6 = ''
+WHERE lower(campaign_initiative) IN ('prgrn', 'negrn')
+  AND item_present_in_prisma = 'No'
+  AND date_loaded = '2025-08-18';
+
+
+DELETE FROM prometheus.Errors_Package
+WHERE
+  item_start_date = '' AND
+  item_latest_date = '' AND
+  advertiser_id = '' AND
+  advertiser_name = '' AND
+  campaign_id = '' AND
+  campaign_name = '' AND
+  ad_set_id = '' AND
+  item = '' AND
+  item_field = '' AND
+  channel = '' AND
+  lob = '' AND
+  investment_stakeholder = '' AND
+  planner_buyer = '' AND
+  impressions = '' AND
+  spend = '' AND
+  desired_delimiter IS NULL AND
+  actual_delimiter IS NULL AND
+  delimiter_count_status = '' AND
+  managing_team = '' AND
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  audience_group = '' AND
+  position_7 = '' AND
+  audience_segment = '' AND
+  position_8 = '' AND
+  market = '' AND
+  position_9 = '' AND
+  data_type = '' AND
+  position_10 = '' AND
+  funnel = '' AND
+  position_11 = '' AND
+  screen_type = '' AND
+  position_13 = '' AND
+  ad_type = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_15 = '' AND
+  demo = '' AND
+  position_16 = '' AND
+  cost_method = '' AND
+  position_17 = '' AND
+  sports_property_tentpole = '' AND
+  position_18 = '' AND
+  item_present_in_prisma = 'No' AND
+  date_loaded = '2025-08-18';
+  
+
+--===========================================================================================================================
+---1H
+-- Update records where date_range is '1h'
+UPDATE prometheus.Errors_Campaign
+SET date_range = '',
+    position_9 = ''
+WHERE lower(date_range) = '1h'
+  AND date_loaded = '2025-08-18';
+
+-- Delete rows where all relevant fields are empty (ignoring item_present_in_prisma)
+DELETE FROM prometheus.Errors_Campaign
+WHERE
+  managing_team = '' AND
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  client_initiative = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  funded_by = '' AND
+  position_7 = '' AND
+  date_range = '' AND
+  position_9 = '' AND
+  year = '' AND
+  position_10 = '' AND
+  broadcast_vs_calendar = '' AND
+  position_11 = '' AND
+  platform = '' AND
+  position_12 = '' AND
+  objective = '' AND
+  position_13 = '' AND
+  funnel = '' AND
+  position_14 = '' AND
+  region = '' AND
+  position_15 = '' AND
+  date_loaded = '2025-08-18';
+
+--===============================================================================
+--removel of lot of things
+--==========================================================================================================================================
+--==========================================================================================================================================
+-- directly deleting rows where item like 187BRL0928 or 187BRL0930
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  (item LIKE '%187BRL0928%' OR item LIKE '%187BRL0930%')
+  AND date_loaded = '2025-08-18';
+--====================================================
+--==========================================================================================================================================
+-- directly deleting rows with specific campaign and item containing 'Samsung slim'
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  campaign_name = 'I_AMB_ECM_022_BAU_MOB_PERF_GM-Demand Capture_Q1Q2Q3Q4_2025_C_MULT_MULT_FF_NTL'
+  AND lower(item) LIKE '%samsung slim%'
+  AND lower(item) LIKE '%young diverse early adopter%'
+  AND date_loaded = '2025-08-18';
+
+
+
+--=========================================================================================================
+
+--Removing Custom ModelingPrice Sensitive +100K HHI Individual Enjoyment
+
+UPDATE prometheus.Errors_Placement
+SET audience_segment = '',
+    position_21 = ''
+WHERE lower(audience_segment) = 'price sensitive +100k hhi individual enjoyment'
+  AND date_loaded = '2025-08-18';
+
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  ad_type = '' AND
+  position_7 = '' AND
+  screen_type = '' AND
+  position_8 = '' AND
+  funnel = '' AND
+  position_9 = '' AND
+  objective = '' AND
+  position_10 = '' AND
+  target = '' AND
+  position_11 = '' AND
+  demo = '' AND
+  position_12 = '' AND
+  region = '' AND
+  position_13 = '' AND
+  market = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_16 = '' AND
+  inventory_type = '' AND
+  position_17 = '' AND
+  audience_group = '' AND
+  position_18 = '' AND
+  data_type = '' AND
+  position_19 = '' AND
+  data_provider = '' AND
+  position_20 = '' AND
+  audience_segment = '' AND
+  position_21 = '' AND
+  ad_server_identifier = '' AND
+  position_24 = '' AND
+  cost_method = '' AND
+  position_25 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+  
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+-- Removing 'BMSF (Non-MDF)' in campaign_initiative in placement
+UPDATE prometheus.Errors_Placement
+SET campaign_initiative = '',
+    position_6 = ''
+WHERE lower(campaign_initiative) = 'bmsf (non-mdf)'
+  AND date_loaded = '2025-08-18';
+
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  ad_type = '' AND
+  position_7 = '' AND
+  screen_type = '' AND
+  position_8 = '' AND
+  funnel = '' AND
+  position_9 = '' AND
+  objective = '' AND
+  position_10 = '' AND
+  target = '' AND
+  position_11 = '' AND
+  demo = '' AND
+  position_12 = '' AND
+  region = '' AND
+  position_13 = '' AND
+  market = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_16 = '' AND
+  inventory_type = '' AND
+  position_17 = '' AND
+  audience_group = '' AND
+  position_18 = '' AND
+  data_type = '' AND
+  position_19 = '' AND
+  data_provider = '' AND
+  position_20 = '' AND
+  audience_segment = '' AND
+  position_21 = '' AND
+  ad_server_identifier = '' AND
+  position_24 = '' AND
+  cost_method = '' AND
+  position_25 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+
+-------------------------------------------------------------------------------
+-- Removing 'Customers with Spanish Bill' in audience_segment in placement
+UPDATE prometheus.Errors_Placement
+SET audience_segment = '',
+    position_21 = ''
+WHERE lower(audience_segment) = 'customers with spanish bill'
+  AND date_loaded = '2025-08-18';
+
+DELETE FROM prometheus.Errors_Placement
+WHERE 
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  prisma_partner = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  ad_type = '' AND
+  position_7 = '' AND
+  screen_type = '' AND
+  position_8 = '' AND
+  funnel = '' AND
+  position_9 = '' AND
+  objective = '' AND
+  position_10 = '' AND
+  target = '' AND
+  position_11 = '' AND
+  demo = '' AND
+  position_12 = '' AND
+  region = '' AND
+  position_13 = '' AND
+  market = '' AND
+  position_14 = '' AND
+  unit_details = '' AND
+  position_16 = '' AND
+  inventory_type = '' AND
+  position_17 = '' AND
+  audience_group = '' AND
+  position_18 = '' AND
+  data_type = '' AND
+  position_19 = '' AND
+  data_provider = '' AND
+  position_20 = '' AND
+  audience_segment = '' AND
+  position_21 = '' AND
+  ad_server_identifier = '' AND
+  position_24 = '' AND
+  cost_method = '' AND
+  position_25 = '' AND
+  item_present_in_prisma = 'Yes' AND
+  date_loaded = '2025-08-18';
+  
+
+--========================================================================
+-- Remove all '5 DMA Switcher Offer' and all 'MID' in Errors_Campaign
+UPDATE prometheus.Errors_Campaign
+SET campaign_initiative = '',
+    position_6 = ''
+WHERE (campaign_initiative = '5 DMA Switcher Offer' OR product = 'MID')
+  AND date_loaded = '2025-08-18';
+  
+UPDATE prometheus.Errors_Campaign
+SET product = '',
+    position_3 = ''
+WHERE LOWER(product) = 'mid'
+  AND date_loaded = '2025-08-18';
+
+-- Delete fully empty rows after update
+DELETE FROM prometheus.Errors_Campaign
+WHERE
+  managing_team = '' AND
+  position_1 = '' AND
+  client = '' AND
+  position_2 = '' AND
+  product = '' AND
+  position_3 = '' AND
+  digital_estimate_no = '' AND
+  position_4 = '' AND
+  client_initiative = '' AND
+  position_5 = '' AND
+  campaign_initiative = '' AND
+  position_6 = '' AND
+  funded_by = '' AND
+  position_7 = '' AND
+  date_range = '' AND
+  position_9 = '' AND
+  year = '' AND
+  position_10 = '' AND
+  broadcast_vs_calendar = '' AND
+  position_11 = '' AND
+  platform = '' AND
+  position_12 = '' AND
+  objective = '' AND
+  position_13 = '' AND
+  funnel = '' AND
+  position_14 = '' AND
+  region = '' AND
+  position_15 = '' AND
+  date_loaded = '2025-08-18';
+
+--=================================================
+-- 1. Errors_Campaign (check column: item)
+DELETE FROM prometheus.Errors_Campaign
+WHERE item ILIKE 'DNU%'
+  AND date_loaded = '2025-08-18';
+
+-- 2. Errors_Placement (check column: campaign_name)
+DELETE FROM prometheus.Errors_Placement
+WHERE campaign_name ILIKE 'DNU%'
+  AND date_loaded = '2025-08-18';
+
+-- 3. Errors_PrismaCampaign (check column: item)
+DELETE FROM prometheus.Errors_PrismaCampaign
+WHERE item ILIKE 'DNU%'
+  AND date_loaded = '2025-08-18';
+
+-- 4. Errors_Package (check column: campaign_name)
+DELETE FROM prometheus.Errors_Package
+WHERE campaign_name ILIKE 'DNU%'
+  AND date_loaded = '2025-08-18';

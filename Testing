@@ -1,0 +1,78 @@
+Table taxonomy.errors_account_prometheus created
+
+
+GRANT ALL ON taxonomy.Errors_Campaign_prometheus TO PUBLIC;
+GRANT ALL ON taxonomy.Errors_Placement_prometheus TO PUBLIC;
+GRANT ALL ON taxonomy.Errors_PrismaCampaign_prometheus TO PUBLIC;
+GRANT ALL ON taxonomy.errors_package_prometheus TO PUBLIC;
+GRANT ALL ON taxonomy.errors_account_prometheus TO PUBLIC;
+
+----------------------------------------------------------------------------------------------------------------
+-- Insert into prometheus Errors_Campaign
+INSERT INTO prometheus.Errors_Campaign
+SELECT * FROM taxonomy.Errors_Campaign
+WHERE date_loaded = '2025-08-18';
+
+-- Insert into Errors_Placement
+INSERT INTO prometheus.Errors_Placement
+SELECT * FROM taxonomy.Errors_Placement
+WHERE date_loaded = '2025-08-18';
+
+-- Insert into Errors_PrismaCampaign
+INSERT INTO prometheus.Errors_PrismaCampaign
+SELECT * FROM taxonomy.Errors_PrismaCampaign
+WHERE date_loaded = '2025-08-18';
+
+-- Insert into errors_package
+INSERT INTO prometheus.errors_package
+SELECT * FROM taxonomy.errors_package
+WHERE date_loaded = '2025-08-18';
+
+
+---------------------------------------------------------------------------------------------
+SELECT * FROM prometheus.Errors_Campaign
+WHERE date_loaded = '2025-08-18';
+
+SELECT * FROM prometheus.Errors_Placement
+WHERE date_loaded = '2025-08-18';
+
+SELECT * FROM prometheus.Errors_PrismaCampaign
+WHERE date_loaded = '2025-08-18';
+
+SELECT * FROM prometheus.errors_package
+WHERE date_loaded = '2025-08-18';
+
+
+
+-- Delete from Errors_Campaign
+DELETE FROM taxonomy.Errors_Campaign
+WHERE date_loaded = '2025-08-18';
+
+-- Delete from errors_package
+DELETE FROM taxonomy.errors_package
+WHERE date_loaded = '2025-08-18';
+
+-- Delete from Errors_Placement
+DELETE FROM taxonomy.Errors_Placement
+WHERE date_loaded = '2025-08-18';
+
+-- Delete from Errors_PrismaCampaign
+DELETE FROM taxonomy.Errors_PrismaCampaign
+WHERE date_loaded = '2025-08-18';
+
+
+
+
+----------------------------------------------------------------
+
+SELECT * FROM taxonomy.Errors_Campaign
+WHERE date_loaded = '2025-08-18';
+
+SELECT * FROM taxonomy.Errors_Placement
+WHERE date_loaded = '2025-08-18';
+
+SELECT * FROM taxonomy.Errors_PrismaCampaign
+WHERE date_loaded = '2025-08-18';
+
+SELECT * FROM taxonomy.errors_package
+WHERE date_loaded = '2025-08-18';

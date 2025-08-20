@@ -1,0 +1,141 @@
+CREATE TABLE taxonomy.pt_ch_rel_2024 AS
+SELECT pt_field_category, pt_field_value, pt_field_code, ch_field_category, ch_field_value, ch_field_code
+FROM (
+    -------------------Product-----------------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Client' AND Year = '2024'
+    ) a
+    JOIN (
+        SELECT attribute AS ch_field_category, parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Product' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+
+    UNION ALL
+
+    --------------Campaign Initiative-----------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Client' AND Year = '2024'
+    ) a
+    JOIN (
+        SELECT attribute AS ch_field_category, parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Campaign Initiative' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+
+    UNION ALL
+
+    --------------Audience Segment-----------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Audience Group' AND Year = '2024'
+    ) a
+    JOIN (
+        SELECT attribute AS ch_field_category, parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Audience Segment' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+
+    UNION ALL
+
+    -----------------Data Provider-----------------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Data Type' AND Year = '2024'
+    ) a
+    JOIN (
+        SELECT attribute AS ch_field_category, parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Data Provider' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+
+    UNION ALL
+
+    -----------------Digital Estimate No-----------------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Managing Team' AND Year = '2024' AND code IN ('D', 'I', 'V', 'L', 'DNU')
+    ) a
+    CROSS JOIN (
+        SELECT DISTINCT attribute AS ch_field_category, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Digital Estimate No' AND Year = '2024' AND parent != 'ManagedSearch'
+    ) b
+
+    UNION ALL
+
+    -----------------Search Campaign Name-----------------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Managing Team' AND Year = '2024' AND value = 'ManagedSearch'
+    ) a
+    JOIN (
+        SELECT 
+            CASE 
+                WHEN value ~ '^[0-9]+(\\.[0-9]+)?$' THEN 'Digital Estimate No'
+                ELSE 'Search Campaign Name'
+            END AS ch_field_category,
+            parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Digital Estimate No' AND Parent = 'ManagedSearch' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+
+    UNION ALL
+
+    -----------------Unit Details-----------------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Ad Type' AND Year = '2024'
+    ) a
+    JOIN (
+        SELECT attribute AS ch_field_category, parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Unit Details' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+
+    UNION ALL
+
+    -----------------Market-----------------------------------------------------------
+    SELECT a.pt_field_category, a.pt_field_value, a.pt_field_code,
+           b.ch_field_category, b.ch_field_value, b.ch_field_code
+    FROM (
+        SELECT attribute AS pt_field_category, value AS pt_field_value, code AS pt_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Region' AND Year = '2024'
+    ) a
+    JOIN (
+        SELECT attribute AS ch_field_category, parent, value AS ch_field_value, code AS ch_field_code
+        FROM taxonomy.codebook
+        WHERE attribute = 'Market' AND Year = '2024'
+    ) b
+    ON a.pt_field_value = b.parent
+) AS combined_data;
